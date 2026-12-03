@@ -49,18 +49,24 @@ class DetailViewModel(
                 StatusUIDetail.Error
             } catch (e: HttpException) {
                 StatusUIDetail.Error
+            } catch (e: Exception) {
+                StatusUIDetail.Error
             }
         }
     }
 
     @SuppressLint("SuspiciousIndentation")
     suspend fun hapusSatuSiswa() {
-        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+        try {
+            val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
 
-        if (resp.isSuccessful) {
-            println("Sukses Hapus Data : ${resp.message()}")
-        } else {
-            println("Gagal Hapus Data : ${resp.errorBody()}")
+            if (resp.isSuccessful) {
+                println("Sukses Hapus Data : ${resp.message()}")
+            } else {
+                println("Gagal Hapus Data : ${resp.errorBody()}")
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }
